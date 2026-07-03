@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { MessageCircle, Search, ShieldCheck, Truck, Package, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -54,6 +54,7 @@ export function Catalog() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <CartProvider>
     <div className="min-h-screen bg-background pb-16">
       {/* Hero */}
@@ -140,7 +141,11 @@ export function Catalog() {
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {allSizes.map((s) => (
-                  <button key={s} onClick={() => setSize(size === s ? null : s)}>
+                  <button
+                    key={s}
+                    onClick={() => setSize(size === s ? null : s)}
+                    aria-pressed={size === s}
+                  >
                     <Badge
                       variant={size === s ? "default" : "outline"}
                       className="cursor-pointer px-2.5 py-1 text-xs"
@@ -161,6 +166,7 @@ export function Catalog() {
                   <button
                     key={c}
                     onClick={() => setColor(color === c ? null : c)}
+                    aria-pressed={color === c}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors ${
                       color === c
                         ? "border-foreground bg-foreground text-background"
@@ -232,21 +238,9 @@ export function Catalog() {
         </p>
       </footer>
 
-      {/* Floating WhatsApp Button */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <a
-          href={whatsappLink("Hi, I'd like to know more about The Shirt Company catalog.")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/20 transition-transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-[#25D366]/50"
-          aria-label="Chat with us on WhatsApp"
-        >
-          <WhatsAppIcon className="size-7" />
-        </a>
-      </div>
-
       <CartBar />
     </div>
     </CartProvider>
+    </MotionConfig>
   );
 }

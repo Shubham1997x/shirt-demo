@@ -26,9 +26,11 @@ export function ProductCard({ product }: { product: Product }) {
 
   const inCartQty = getQty(product.id, size);
   const isInList = inCartQty > 0;
+  const [announcement, setAnnouncement] = useState("");
 
   function addToList() {
     setItem(product, size, qty);
+    setAnnouncement(`${product.name}, size ${size}, updated to ${qty} pcs in your list.`);
   }
 
   return (
@@ -62,7 +64,9 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="flex flex-1 flex-col gap-2 p-3">
           <div>
-            <h3 className="line-clamp-1 text-sm font-semibold">{product.name}</h3>
+            <h3 className="line-clamp-1 text-sm font-semibold" title={product.name}>
+              {product.name}
+            </h3>
             <p className="text-xs text-muted-foreground">
               {product.fabric} · {product.fit}
             </p>
@@ -103,7 +107,8 @@ export function ProductCard({ product }: { product: Product }) {
                 min={1}
                 value={qty}
                 onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
-                className="h-7 w-11 rounded-md border border-input bg-transparent text-center text-sm outline-none"
+                aria-label={`Quantity for ${product.name}`}
+                className="h-7 w-11 rounded-md border border-input bg-transparent text-center text-sm outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               <Button
                 type="button"
@@ -136,6 +141,9 @@ export function ProductCard({ product }: { product: Product }) {
               </>
             )}
           </Button>
+          <span role="status" aria-live="polite" className="sr-only">
+            {announcement}
+          </span>
         </div>
       </Card>
     </motion.div>
